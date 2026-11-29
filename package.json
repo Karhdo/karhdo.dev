@@ -75,5 +75,9 @@
     "remark-parse": "^11",
     "typescript": "~6",
     "unified": "^11"
+  },
+  "overrides": {
+    "@emnapi/core": "1.11.3",
+    "@emnapi/runtime": "1.11.3"
   }
 }
