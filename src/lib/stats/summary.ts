@@ -1,9 +1,11 @@
+import { addDays } from '~/lib/utils/calendar-day';
+
 /**
  * Blog stats summary (task 30): pure aggregation, delta, formatting and SVG path helpers shared by
  * `GET /api/stats/summary` and the `BlogStats` island. No `astro:*` imports, so it runs anywhere.
  */
 
-export const WINDOW_DAYS = 30;
+const WINDOW_DAYS = 30;
 
 export type ReactionTotals = { loves: number; applauses: number; ideas: number; bullseye: number };
 export type Totals = ReactionTotals & { views: number };
@@ -27,13 +29,6 @@ export type BlogStatsSummary = {
   /** First recorded day of `stats_daily` in the 60-day query, for the "collecting since" note. */
   since: string | null;
 };
-
-const DAY_MS = 86_400_000;
-
-/** `YYYY-MM-DD` (UTC) shifted by `days`. */
-export function addDays(date: string, days: number): string {
-  return new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
-}
 
 /** Today as a UTC `YYYY-MM-DD`. */
 export function utcDay(now: Date = new Date()): string {
@@ -115,7 +110,7 @@ export function unavailableSummary(posts: number): BlogStatsSummary {
   return { posts, views: null, reactions: null, series: [], delta: null, mostRead: null, points: 0, since: null };
 }
 
-export const REACTION_ORDER = ['loves', 'applauses', 'ideas', 'bullseye'] as const;
+const REACTION_ORDER = ['loves', 'applauses', 'ideas', 'bullseye'] as const;
 
 /** Integer percentages (largest remainder) that sum to 100; all 0 when there are no reactions. */
 export function reactionShares(reactions: ReactionTotals): ReactionTotals {

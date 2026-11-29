@@ -4,9 +4,9 @@
  * OTLP success body; the exporter retries on 5xx.
  */
 import { timingSafeEqual } from 'node:crypto';
-import { type OtlpMetricsRequest, parseClaudeCodeMetrics, type UsageDelta } from './token-burn-otlp';
+import { type OtlpMetricsRequest, parseClaudeCodeMetrics, type UsageDelta } from './otlp';
 
-export const MAX_BODY_BYTES = 1_000_000;
+const MAX_BODY_BYTES = 1_000_000;
 
 export type IngestRequest = { authorization: string | null; contentType: string | null; body: string };
 export type IngestDeps = {

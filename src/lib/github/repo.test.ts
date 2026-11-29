@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { languageTone, normalizeRepo, parseRepoParam } from './github-repo';
+import { languageTone, normalizeRepo, parseRepoParam } from './repo';
 
 const ALLOWED = ['Karhdo/karhdo.dev', 'https://github.com/Karhdo/geometry-simulation', 'Karhdo/Website-Selling-Food'];
 

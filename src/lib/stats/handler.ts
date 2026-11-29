@@ -27,7 +27,7 @@ const UNAVAILABLE = 'Stats are unavailable: the database is not configured.';
 const UNDEFINED_TABLE = '42P01';
 
 /** Walks the `cause` chain (Drizzle wraps the postgres.js error in `DrizzleQueryError`). */
-export function hasPgCode(error: unknown, code: string): boolean {
+function hasPgCode(error: unknown, code: string): boolean {
   let current: unknown = error;
   for (let depth = 0; current && depth < 5; depth++) {
     if (typeof current === 'object' && (current as { code?: unknown }).code === code) return true;

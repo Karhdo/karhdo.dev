@@ -40,7 +40,7 @@ function el(type: string, style: Style, children?: OgChild | OgChild[]): OgNode 
 }
 
 const MAX_TAGS = 4;
-export const TITLE_LONG = 60;
+const TITLE_LONG = 60;
 
 /** 64 px, dropping to 48 px for titles over 60 characters (spec 25). */
 export function titleFontSize(title: string): number {

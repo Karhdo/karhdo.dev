@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { handleOtlpIngest, type IngestDeps } from './token-burn-ingest';
-import type { UsageDelta } from './token-burn-otlp';
+import { handleOtlpIngest, type IngestDeps } from './ingest';
+import type { UsageDelta } from './otlp';
 
 const now = new Date('2026-09-29T03:00:00Z');
 const silent = { error: () => {}, warn: () => {} };

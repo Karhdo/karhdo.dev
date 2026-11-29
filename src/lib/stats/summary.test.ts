@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { formatCount } from '~/lib/motion/count-up';
+import { addDays } from '~/lib/utils/calendar-day';
 import {
-  addDays,
   buildAreaPath,
   buildSeries,
   buildSummary,

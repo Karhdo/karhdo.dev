@@ -4,7 +4,7 @@
  * `claude_code.cost.usage` are read; every other metric and attribute (session, user, …) is ignored.
  * Only DELTA temporality is summed: cumulative points would double-count, so they are skipped.
  */
-import { todayIn } from '~/lib/github-activity';
+import { todayIn } from '~/lib/utils/calendar-day';
 
 export const TOKEN_METRIC = 'claude_code.token.usage';
 export const COST_METRIC = 'claude_code.cost.usage';

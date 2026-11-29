@@ -6,4 +6,4 @@
 
 /** A row of the existing `stats` table (v1 Prisma `Stats` model). */
 export type { StatsRow as Stats, StatsType } from '~/lib/db/schema';
-export type { CounterKey, ReactionKey, StatsDeltas } from '~/lib/db/stats';
+export type { ReactionKey, StatsDeltas } from '~/lib/db/stats';

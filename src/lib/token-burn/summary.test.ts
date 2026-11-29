@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fixture from './__fixtures__/token-burn-summary.json';
+import fixture from './__fixtures__/summary.json';
 import {
   barHeights,
   buildTokenBurn,
@@ -8,7 +8,7 @@ import {
   modelLabel,
   type Summary,
   tokenBurnResponse,
-} from './token-burn';
+} from './summary';
 
 const summary = fixture as unknown as Summary;
 

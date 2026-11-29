@@ -8,7 +8,8 @@
 import { GITHUB_API_TOKEN } from 'astro:env/server';
 import { graphql } from '@octokit/graphql';
 import { SITE } from '~/config/site';
-import { ACTIVITY_WEEKS, buildActivity, type CalendarWeek, type GithubActivity, todayIn } from '~/lib/github-activity';
+import { ACTIVITY_WEEKS, buildActivity, type CalendarWeek, type GithubActivity } from '~/lib/github/activity';
+import { todayIn } from '~/lib/utils/calendar-day';
 import type { GithubRepository, GithubRepositoryCommit } from '~/types/github';
 
 const TIMEOUT_MS = 8000;

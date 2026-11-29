@@ -7,8 +7,8 @@
  * never a 5xx.
  */
 import type { APIRoute } from 'astro';
+import { NOT_PLAYING, NOW_PLAYING_CACHE_HEADERS } from '~/lib/lastfm/now-playing';
 import { toLastfmNowPlaying } from '~/lib/lastfm/recent-tracks';
-import { NOT_PLAYING, NOW_PLAYING_CACHE_HEADERS } from '~/lib/now-playing';
 import { getLastfmRecentTracks } from '~/lib/services/lastfm';
 
 export const prerender = false;

@@ -28,7 +28,7 @@ function syncAll(): void {
   for (const el of document.querySelectorAll<HTMLElement>(SELECTOR)) sync(el);
 }
 
-export function observeLoops(): void {
+function observeLoops(): void {
   disconnectLoops();
   if (typeof IntersectionObserver === 'undefined') return;
   io = new IntersectionObserver(
@@ -44,7 +44,7 @@ export function observeLoops(): void {
   syncAll();
 }
 
-export function disconnectLoops(): void {
+function disconnectLoops(): void {
   io?.disconnect();
   io = undefined;
 }

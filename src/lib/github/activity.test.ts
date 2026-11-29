@@ -1,14 +1,13 @@
 import { describe, expect, test } from 'bun:test';
+import { addDays } from '~/lib/utils/calendar-day';
 import {
-  addDays,
   buildActivity,
   type CalendarWeek,
   computeStreak,
   describeActivity,
   sumContributions,
-  todayIn,
   toLevels,
-} from './github-activity';
+} from './activity';
 
 /** `n` consecutive days starting at `start`, with counts from `counts` (cycled). */
 function days(start: string, counts: number[]) {
@@ -25,15 +24,6 @@ function calendar(start: string, weeks: number, count: (i: number) => number): C
     })),
   }));
 }
-
-describe('addDays', () => {
-  test('crosses month, year and leap-day boundaries', () => {
-    expect(addDays('2026-03-01', -1)).toBe('2026-02-28');
-    expect(addDays('2024-03-01', -1)).toBe('2024-02-29');
-    expect(addDays('2026-01-01', -1)).toBe('2025-12-31');
-    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
-  });
-});
 
 describe('computeStreak', () => {
   test('counts consecutive days ending today', () => {
@@ -137,14 +127,6 @@ describe('buildActivity', () => {
     const activity = buildActivity(cal, 0, '2026-09-27');
     expect(activity.weeks).toHaveLength(4);
     expect(activity.weeks[3]?.days).toEqual([{ date: '2026-09-27', count: 0, level: 0 }]);
-  });
-});
-
-describe('todayIn', () => {
-  test('uses the time zone, not UTC', () => {
-    const now = new Date('2026-09-27T20:00:00Z');
-    expect(todayIn('Asia/Ho_Chi_Minh', now)).toBe('2026-09-28');
-    expect(todayIn('UTC', now)).toBe('2026-09-27');
   });
 });
 

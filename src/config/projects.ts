@@ -8,7 +8,7 @@ import military7aBidding from '~/assets/projects/military-7a-bidding.png';
 import simulateGeometry from '~/assets/projects/simulate-geometry.png';
 import websiteSellingFood from '~/assets/projects/website-selling-food.png';
 
-export type Fact = { value: string; label: string };
+type Fact = { value: string; label: string };
 
 export type Project = {
   type: 'work' | 'self';

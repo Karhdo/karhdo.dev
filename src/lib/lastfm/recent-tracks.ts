@@ -3,10 +3,10 @@
  * Premium, so Spotify scrobbles to Last.fm (works on the Free plan) and the card reads
  * `user.getRecentTracks`, mapped to the `/api/spotify` payload. Pure (no `astro:*`).
  */
-import { NOT_PLAYING } from '~/lib/now-playing';
+import { NOT_PLAYING } from '~/lib/lastfm/now-playing';
 import type { NowPlayingData } from '~/types/now-playing';
 
-export const LASTFM_API = 'https://ws.audioscrobbler.com/2.0/';
+const LASTFM_API = 'https://ws.audioscrobbler.com/2.0/';
 
 /** Timeout for the Last.fm call, well inside the function's budget. */
 export const UPSTREAM_TIMEOUT_MS = 5000;

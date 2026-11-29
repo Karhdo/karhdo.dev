@@ -3,13 +3,13 @@
  * model in `token_burn_daily` from Claude Code's OpenTelemetry export. Pure apart from the injected
  * loader, so `bun test` covers it with a fixture.
  */
-import { addDays, todayIn } from '~/lib/github-activity';
+import { addDays, todayIn } from '~/lib/utils/calendar-day';
 
-export { barHeights, countParts, formatTokens, formatUsd } from './token-burn-format';
+export { barHeights, formatTokens, formatUsd } from './format';
 
-export const DAYS = 14;
-export const MAX_MODELS = 3;
-export const TIME_ZONE = 'Asia/Ho_Chi_Minh';
+const DAYS = 14;
+const MAX_MODELS = 3;
+const TIME_ZONE = 'Asia/Ho_Chi_Minh';
 
 export type Logger = { error: (...args: unknown[]) => void };
 
@@ -29,7 +29,7 @@ export type TokenBurnData = {
   /** Month-to-date share per model (%), biggest first; the rest folded into `other`. */
   models: { model: string; share: number }[];
 };
-export type TokenBurnUnavailable = { available: false; reason: 'not-configured' | 'upstream' };
+type TokenBurnUnavailable = { available: false; reason: 'not-configured' | 'upstream' };
 export type TokenBurnResponse = TokenBurnData | TokenBurnUnavailable;
 
 const num = (n: unknown) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0);
@@ -96,11 +96,11 @@ export function buildTokenBurn(summary: Summary, now: Date = new Date()): TokenB
 
 /** Browsers always revalidate; only Vercel's CDN caches (usage arrives about once a minute). */
 const BROWSER_CACHE = 'public, max-age=0, must-revalidate';
-export const HEADERS_OK: Readonly<Record<string, string>> = {
+const HEADERS_OK: Readonly<Record<string, string>> = {
   'Cache-Control': BROWSER_CACHE,
   'Vercel-CDN-Cache-Control': 'max-age=60, stale-while-revalidate=300',
 };
-export const HEADERS_UNAVAILABLE: Readonly<Record<string, string>> = {
+const HEADERS_UNAVAILABLE: Readonly<Record<string, string>> = {
   'Cache-Control': BROWSER_CACHE,
   'Vercel-CDN-Cache-Control': 'max-age=60, stale-while-revalidate=120',
 };

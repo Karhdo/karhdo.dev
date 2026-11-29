@@ -62,7 +62,7 @@ Interactivity is vanilla `<script>` modules by default: header, theme toggle, mo
 - `src/lib/db/schema.ts` **maps** the existing v1 objects: enum `StatsType` (`blog`, `snippet`), table `stats` (PK `stats_pkey (type, slug)`, counters `views`, `loves`, `applauses`, `ideas`, `bullseye`), plus `stats_daily (type, slug, date, views)`.
 - `src/lib/db/client.ts`: one lazy module-scoped postgres.js client (`max: 3`, `prepare: false` for the Neon `-pooler` PgBouncer host, SSL off only for localhost). Only API routes import it.
 - Writes are single-statement atomic upserts (`ON CONFLICT … DO UPDATE SET col = stats.col + delta`). The daily upsert is best-effort (a missing `stats_daily` is tolerated).
-- **Never run `drizzle-kit push`, `migrate` or `generate`**, and never add such scripts. `drizzle.config.ts` is for `pull` only (into git-ignored `.drizzle-introspect/`) against the Neon **direct** host `POSTGRES_URL_DIRECT`. Schema additions are hand-written additive SQL in `db/manual-migrations/`, run with `psql` on a Neon branch then production (see its README).
+- **Never run `drizzle-kit push`, `migrate` or `generate`**, and never add such scripts. `drizzle.config.ts` is for `pull` only (into git-ignored `.drizzle-introspect/`) against the Neon **direct** host `POSTGRES_URL_DIRECT`. Schema additions are hand-written additive SQL run with `psql` on a Neon branch, then production (the SQL for `stats_daily` and `token_burn_daily` is in git history: `git show 7160e65:db/manual-migrations/`).
 
 ### API endpoints (`src/pages/api/`)
 
@@ -90,7 +90,7 @@ Prerendered endpoints: `/feed.xml`, `/tags/[tag]/feed.xml`, `/robots.txt`, `/og/
 
 ### Token burn
 
-Personal Claude Code usage via Claude Code's OpenTelemetry export: `POST /api/otel/v1/metrics` (bearer `TOKEN_BURN_INGEST_KEY`, OTLP/HTTP JSON, delta temporality only) → `src/lib/token-burn-otlp.ts` (parse) + `token-burn-ingest.ts` (handler) → atomic per-day/per-model upsert into `token_burn_daily` (`src/lib/db/token-burn.ts`). `GET /api/token-burn` reads that table through `buildTokenBurn`. Days are Asia/Ho_Chi_Minh; cost is an API-price estimate. The per-machine `~/.claude/settings.json` snippet is in the README.
+Personal Claude Code usage via Claude Code's OpenTelemetry export: `POST /api/otel/v1/metrics` (bearer `TOKEN_BURN_INGEST_KEY`, OTLP/HTTP JSON, delta temporality only) → `src/lib/token-burn/otlp.ts` (parse) + `ingest.ts` (handler) → atomic per-day/per-model upsert into `token_burn_daily` (`src/lib/db/token-burn.ts`). `GET /api/token-burn` reads that table through `buildTokenBurn` (`src/lib/token-burn/summary.ts`). Days are Asia/Ho_Chi_Minh; cost is an API-price estimate. Per-machine setup: `scripts/setup-token-burn-telemetry.sh` (README → Token burn).
 
 ### Styling and theming
 

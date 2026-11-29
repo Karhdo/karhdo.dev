@@ -18,7 +18,7 @@ export type NewsletterStatus =
   | 'unavailable'
   | 'error';
 
-export const NEWSLETTER_STATUSES: readonly NewsletterStatus[] = [
+const NEWSLETTER_STATUSES: readonly NewsletterStatus[] = [
   'subscribed',
   'pending',
   'already',
@@ -54,7 +54,7 @@ const HTTP_STATUS: Record<NewsletterStatus, number> = {
 
 export const OK_STATUSES = new Set<NewsletterStatus>(['subscribed', 'pending', 'already']);
 
-export const newsletterInputSchema = z.object({
+const newsletterInputSchema = z.object({
   email: z.string().trim().max(254).pipe(z.email()),
   /** Honeypot: humans never see it, so anything in it means a bot. */
   hp_url: z.string().optional(),
@@ -72,7 +72,7 @@ export type NewsletterResult = {
   body: { status: NewsletterStatus; message: string } | { status: NewsletterStatus; error: string };
 };
 
-export function toResult(status: NewsletterStatus): NewsletterResult {
+function toResult(status: NewsletterStatus): NewsletterResult {
   const text = NEWSLETTER_MESSAGES[status];
   return {
     status,

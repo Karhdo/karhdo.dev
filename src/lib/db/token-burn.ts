@@ -1,6 +1,6 @@
 import { asc, sql } from 'drizzle-orm';
-import type { Summary } from '~/lib/token-burn';
-import type { UsageDelta } from '~/lib/token-burn-otlp';
+import type { UsageDelta } from '~/lib/token-burn/otlp';
+import type { Summary } from '~/lib/token-burn/summary';
 import { getDb } from './client';
 import { tokenBurnDaily } from './schema';
 

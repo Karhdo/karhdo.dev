@@ -6,10 +6,9 @@
  * instead of being added. `type: 'snippet'` exists in the DB enum but v2 has no snippets, so it's 400 too.
  */
 import { z } from 'zod';
+import { MAX_REACTIONS } from './reactions';
 
-export const MAX_REACTIONS = 5;
-
-export const SLUG_PATTERN = /^[a-z0-9-]{1,255}$/;
+const SLUG_PATTERN = /^[a-z0-9-]{1,255}$/;
 
 const type = z.literal('blog');
 const slug = z.string().regex(SLUG_PATTERN);
@@ -32,6 +31,3 @@ export const statsPostSchema = z
       [views, loves, applauses, ideas, bullseye].some((v) => v !== undefined),
     { message: 'At least one counter is required' }
   );
-
-export type StatsQuery = z.infer<typeof statsQuerySchema>;
-export type StatsPost = z.infer<typeof statsPostSchema>;

@@ -32,7 +32,7 @@ export type SubscribeOutcome =
   /** Auth failure, 5xx, network error, timeout or an unexpected response. */
   | { kind: 'upstream_error'; status?: number; code?: string };
 
-export type SubscribeOptions = { ipAddress?: string };
+type SubscribeOptions = { ipAddress?: string };
 
 export type ButtondownClientConfig = {
   apiKey: string | undefined;

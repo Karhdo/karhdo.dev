@@ -6,7 +6,7 @@
 import type { APIRoute } from 'astro';
 import { PROJECTS } from '~/config/projects';
 import { SITE } from '~/config/site';
-import { parseRepoParam } from '~/lib/github-repo';
+import { parseRepoParam } from '~/lib/github/repo';
 import { fetchRepoData } from '~/lib/services/github';
 
 export const prerender = false;

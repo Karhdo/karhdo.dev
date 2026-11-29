@@ -32,7 +32,7 @@ export const stats = pgTable(
 export type StatsRow = typeof stats.$inferSelect;
 export type StatsType = (typeof statsType.enumValues)[number];
 
-// v2 addition — created by db/manual-migrations/0001_create_stats_daily.sql, never by drizzle-kit
+// v2 addition, created by hand with psql, never by drizzle-kit
 export const statsDaily = pgTable(
   'stats_daily',
   {
@@ -49,7 +49,7 @@ export const statsDaily = pgTable(
 
 export type StatsDailyRow = typeof statsDaily.$inferSelect;
 
-// v2 addition — created by db/manual-migrations/0002_create_token_burn_daily.sql, never by drizzle-kit
+// v2 addition, created by hand with psql, never by drizzle-kit
 export const tokenBurnDaily = pgTable(
   'token_burn_daily',
   {

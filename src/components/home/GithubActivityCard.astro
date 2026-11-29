@@ -8,7 +8,7 @@
 import Card from '~/components/ui/Card.astro';
 import Icon from '~/components/ui/Icon.astro';
 import { SITE } from '~/config/site';
-import { ACTIVITY_WEEKS } from '~/lib/github-activity';
+import { ACTIVITY_WEEKS } from '~/lib/github/activity';
 import { cn } from '~/lib/utils/cn';
 import CardEyebrow from './CardEyebrow.astro';
 import CardSkeleton from './CardSkeleton.astro';
@@ -289,8 +289,8 @@ const stats = [
 </style>
 
 <script>
-  import type { GithubActivity } from '~/lib/github-activity';
-  import { describeActivity } from '~/lib/github-activity';
+  import type { GithubActivity } from '~/lib/github/activity';
+  import { describeActivity } from '~/lib/github/activity';
   import { formatCount, observeCounts } from '~/lib/motion/count-up';
   import { type Cell, planSnake } from '~/lib/snake';
   import { fetchJson } from '~/lib/utils/fetch-json';

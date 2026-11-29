@@ -1,5 +1,5 @@
 // https://docs.github.com/en/graphql/reference/enums#statusstate
-export type CommitState = 'SUCCESS' | 'PENDING' | 'FAILURE' | 'ERROR' | 'EXPECTED';
+type CommitState = 'SUCCESS' | 'PENDING' | 'FAILURE' | 'ERROR' | 'EXPECTED';
 
 export type GithubRepositoryCommit = {
   id: string;

@@ -1,11 +1,11 @@
 /**
  * `POST /api/otel/v1/metrics`: Claude Code's OpenTelemetry metrics export (OTLP/HTTP JSON) for the
- * Token burn card. Thin adapter over `src/lib/token-burn-ingest.ts`.
+ * Token burn card. Thin adapter over `src/lib/token-burn/ingest.ts`.
  */
 import { TOKEN_BURN_INGEST_KEY } from 'astro:env/server';
 import type { APIRoute } from 'astro';
 import { addTokenBurnUsage } from '~/lib/db/token-burn';
-import { handleOtlpIngest } from '~/lib/token-burn-ingest';
+import { handleOtlpIngest } from '~/lib/token-burn/ingest';
 
 export const prerender = false;
 

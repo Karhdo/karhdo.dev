@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { COST_METRIC, type OtlpMetricsRequest, parseClaudeCodeMetrics, TOKEN_METRIC } from './token-burn-otlp';
+import { COST_METRIC, type OtlpMetricsRequest, parseClaudeCodeMetrics, TOKEN_METRIC } from './otlp';
 
 // 2026-09-29 10:00 in Ho Chi Minh (03:00 UTC).
 const now = new Date('2026-09-29T03:00:00Z');

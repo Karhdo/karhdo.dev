@@ -2,11 +2,11 @@ import { and, between, desc, eq, inArray, sql } from 'drizzle-orm';
 import { getDb } from './client';
 import { type StatsRow, type StatsType, stats, statsDaily } from './schema';
 
-export const REACTION_KEYS = ['loves', 'applauses', 'ideas', 'bullseye'] as const;
+const REACTION_KEYS = ['loves', 'applauses', 'ideas', 'bullseye'] as const;
 export type ReactionKey = (typeof REACTION_KEYS)[number];
 
-export const COUNTER_KEYS = ['views', ...REACTION_KEYS] as const;
-export type CounterKey = (typeof COUNTER_KEYS)[number];
+const COUNTER_KEYS = ['views', ...REACTION_KEYS] as const;
+type CounterKey = (typeof COUNTER_KEYS)[number];
 export type StatsDeltas = Partial<Record<CounterKey, number>>;
 
 function emptyStats(type: StatsType, slug: string): StatsRow {

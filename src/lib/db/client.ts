@@ -18,7 +18,7 @@ let db: Db | undefined;
  * Lazy, module-scoped client. Warm serverless instances reuse it; nothing connects at import or build time.
  * Neon is reached through its `-pooler` host (PgBouncer, transaction mode), so prepared statements must be off.
  */
-/** Local Postgres (docker compose) usually runs without TLS; every remote host (Neon) requires it. */
+/** Local Postgres usually runs without TLS; every remote host (Neon) requires it. */
 function sslFor(url: string): 'require' | false {
   const { hostname } = new URL(url);
   return hostname === 'localhost' || hostname === '127.0.0.1' ? false : 'require';

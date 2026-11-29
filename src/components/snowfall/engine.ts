@@ -26,7 +26,7 @@ export const SNOW_CONFIG: SnowConfig = {
 };
 export const FLAKES_DESKTOP = 119;
 export const FLAKES_MOBILE = 60;
-export const MOBILE_MAX_WIDTH = 640;
+const MOBILE_MAX_WIDTH = 640;
 
 const between = ([min, max]: Range, rand: () => number) => min + rand() * (max - min);
 

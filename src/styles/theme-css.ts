@@ -1,6 +1,6 @@
 /** Tiny parser for the token blocks in `theme.css`, shared by theme/palette tests. */
 
-export type TokenBlock = Map<string, string>;
+type TokenBlock = Map<string, string>;
 
 export interface ThemeBlocks {
   /** `:root` — Tokyonight Day. */

@@ -5,7 +5,7 @@ import { formatUptime, parseMonthYear } from '~/lib/utils/month-year';
 type Entry = Pick<Experience, 'start' | 'end' | 'kind'>;
 
 /** `end` as a date: `Present` (or anything unparsable) is `now`. */
-export function endDate(entry: Pick<Experience, 'end'>, now: Date): Date {
+function endDate(entry: Pick<Experience, 'end'>, now: Date): Date {
   return parseMonthYear(entry.end) ?? now;
 }
 
@@ -78,7 +78,7 @@ export function rulerBars<T extends Pick<Experience, 'start' | 'end'>>(
 }
 
 /** A lane in one graph row: line above / below the dot, and the dot itself. */
-export type LaneCell = { up: boolean; down: boolean; dot: boolean };
+type LaneCell = { up: boolean; down: boolean; dot: boolean };
 
 export type GraphRow<T> = {
   type: 'commit' | 'merge';

@@ -5,7 +5,7 @@
 import { POSTGRES_URL } from 'astro:env/server';
 import type { APIRoute } from 'astro';
 import { readTokenBurnSummary } from '~/lib/db/token-burn';
-import { tokenBurnResponse } from '~/lib/token-burn';
+import { tokenBurnResponse } from '~/lib/token-burn/summary';
 
 export const prerender = false;
 

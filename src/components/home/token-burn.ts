@@ -4,7 +4,7 @@
  */
 
 import { countUp } from '~/lib/motion/count-up';
-import { barHeights, countParts, formatTokens, formatUsd } from '~/lib/token-burn-format';
+import { barHeights, countParts, formatTokens, formatUsd } from '~/lib/token-burn/format';
 
 type Payload =
   | {

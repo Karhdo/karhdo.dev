@@ -1,3 +1,5 @@
+import { addDays } from '~/lib/utils/calendar-day';
+
 /**
  * Pure helpers for the bento "GitHub · @Karhdo" card (task 20): heat levels, day streak, totals and
  * the 46-week window. No I/O, no `astro:*` imports, so `bun test` covers it.
@@ -8,11 +10,11 @@ export const ACTIVITY_WEEKS = 46;
 export type Level = 0 | 1 | 2 | 3 | 4;
 
 /** One calendar day as GitHub's GraphQL `contributionCalendar` returns it. */
-export type CalendarDay = { date: string; contributionCount: number; weekday?: number };
+type CalendarDay = { date: string; contributionCount: number; weekday?: number };
 export type CalendarWeek = { contributionDays: CalendarDay[] };
 
-export type ActivityDay = { date: string; count: number; level: Level };
-export type ActivityWeek = { days: ActivityDay[] };
+type ActivityDay = { date: string; count: number; level: Level };
+type ActivityWeek = { days: ActivityDay[] };
 
 /** `GET /api/github/activity` body. */
 export type GithubActivity = {
@@ -49,13 +51,6 @@ export function toLevels(days: readonly DayCount[]): Level[] {
   });
 }
 
-/** `YYYY-MM-DD` shifted by `delta` days (UTC arithmetic, so DST never skips a day). */
-export function addDays(date: string, delta: number): string {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + delta);
-  return d.toISOString().slice(0, 10);
-}
-
 /**
  * Consecutive days with at least one contribution, ending `today` (`YYYY-MM-DD`), or ending
  * yesterday when today has none yet (GitHub-style: the streak isn't broken until the day is over).
@@ -74,12 +69,6 @@ export function computeStreak(days: readonly DayCount[], today: string): number 
 
 export function sumContributions(days: readonly DayCount[]): number {
   return days.reduce((sum, day) => sum + Math.max(0, day.count), 0);
-}
-
-/** Today's `YYYY-MM-DD` in an IANA time zone. */
-export function todayIn(timeZone: string, now: Date = new Date()): string {
-  // en-CA formats as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 
 /**
