@@ -1,4 +1,4 @@
-/* Only scan src/ for class candidates (not data/, .agent/, node_modules, …). */
+/* Only scan src/ for class candidates (not data/, .claude/, node_modules, …). */
 @import "tailwindcss" source(none);
 @import "@fontsource-variable/outfit";
 @import "@fontsource-variable/jetbrains-mono";

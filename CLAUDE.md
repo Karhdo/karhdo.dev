@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal blog at https://karhdo.dev. v2 (this branch line) is an **Astro 7** site built with **Bun**, TypeScript strict, Tailwind CSS v4, MDX content collections, Expressive Code, Biome and Drizzle on Neon Postgres, deployed to Vercel with `@astrojs/vercel` (Functions on Node 24). It replaced the v1 Next.js + Contentlayer + Prisma site, which lives on the `v1` branch (`git show v1:<path>` to read v1 code). Every v1 URL and the existing `stats` table are kept. The UI uses the Tokyonight Day (light) and Night (dark) palettes.
 
-The rebuild plan, with every decision and its review notes, is in `.agent/plans/v2-astro/` (`00-overview.md` first).
+The rebuild plan, with every decision and its review notes, is in `.claude/plans/v2-astro/` (`00-overview.md` first).
 
 ## Commands
 

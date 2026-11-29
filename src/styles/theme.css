@@ -2,7 +2,7 @@
  * Design tokens: Tokyonight Day (light) on :root, Tokyonight Night (dark) via the
  * prefers-color-scheme fallback and [data-theme="dark"].
  *
- * Copied verbatim from the approved mockup (.agent/plans/v2-astro/mockup/karhdo-v2.src.html).
+ * Copied verbatim from the approved mockup (.claude/plans/v2-astro/mockup/karhdo-v2.src.html).
  * This file (and its TS mirror src/styles/palette.ts) is the ONLY place colours are defined.
  * The two dark blocks must stay identical (enforced by src/styles/theme.test.ts).
  */

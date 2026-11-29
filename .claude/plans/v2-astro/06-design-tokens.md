@@ -6,7 +6,7 @@ None.
 
 ## Summary
 
-Build the CSS foundation in Tailwind v4 CSS-first syntax, copying the **mockup tokens verbatim** (`.agent/plans/v2-astro/mockup/karhdo-v2.src.html`, lines 7–43): `:root` is Tokyonight Day (light), and `:root[data-theme="dark"]` is Tokyonight Night (dark). The same dark block is repeated under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`, so the site is dark by default for dark-OS visitors even with JS off (m8). This task also covers: the theme attribute is `data-theme` (not a `.dark` class); fonts are Outfit and JetBrains Mono, both self-hosted; prose styles for posts; glass surfaces; the v1 keyframes; a global reduced-motion guard; and the dev-only preview-pages mechanism used by later tasks.
+Build the CSS foundation in Tailwind v4 CSS-first syntax, copying the **mockup tokens verbatim** (`.claude/plans/v2-astro/mockup/karhdo-v2.src.html`, lines 7–43): `:root` is Tokyonight Day (light), and `:root[data-theme="dark"]` is Tokyonight Night (dark). The same dark block is repeated under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`, so the site is dark by default for dark-OS visitors even with JS off (m8). This task also covers: the theme attribute is `data-theme` (not a `.dark` class); fonts are Outfit and JetBrains Mono, both self-hosted; prose styles for posts; glass surfaces; the v1 keyframes; a global reduced-motion guard; and the dev-only preview-pages mechanism used by later tasks.
 
 ## Files to Create/Modify/Delete
 

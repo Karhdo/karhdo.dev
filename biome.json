@@ -14,8 +14,7 @@
       "!**/dist",
       "!**/node_modules",
       "!**/bun.lock",
-      "!.agent",
-      "!.agents",
+      "!.claude/plans",
       "!**/.claude/settings.local.json"
     ]
   },

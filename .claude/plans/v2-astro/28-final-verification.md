@@ -11,7 +11,7 @@ Prove v2 is a complete, safe replacement for v1 before merging `v2` into `main`:
 ## Files to Create/Modify/Delete
 
 - **Create** `scripts/verify-urls.ts` — Bun script: `bun scripts/verify-urls.ts <baseUrl>` requests every v1 URL (list below) and asserts the expected status/redirect target; exits non-zero on failure. Kept in the repo for future regressions.
-- **Create** `.agent/plans/v2-astro/verification-report.md` — filled-in checklist, Lighthouse scores, header dump, data-integrity numbers.
+- **Create** `.claude/plans/v2-astro/verification-report.md` — filled-in checklist, Lighthouse scores, header dump, data-integrity numbers.
 - **Modify** nothing else unless a check fails (fixes go back to the owning task and are noted in the report).
 
 ## Implementation Steps

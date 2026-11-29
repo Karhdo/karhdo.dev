@@ -21,7 +21,7 @@
     "v1Source": "git show main:<path>",
     "devPages": "src/dev-pages/ (injected only in astro dev)",
     "tests": "*.test.ts next to pure modules, run with bun test",
-    "mockup": ".agent/plans/v2-astro/mockup/karhdo-v2.src.html",
+    "mockup": ".claude/plans/v2-astro/mockup/karhdo-v2.src.html",
     "theme": "data-theme attribute on <html> (light|dark)"
   },
   "tasks": [
