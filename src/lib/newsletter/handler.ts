@@ -9,14 +9,7 @@ import { z } from 'zod';
 import type { ButtondownClient, SubscribeOutcome } from './buttondown-client';
 
 export type NewsletterStatus =
-  | 'subscribed'
-  | 'pending'
-  | 'already'
-  | 'invalid'
-  | 'rejected'
-  | 'rate_limited'
-  | 'unavailable'
-  | 'error';
+  'subscribed' | 'pending' | 'already' | 'invalid' | 'rejected' | 'rate_limited' | 'unavailable' | 'error';
 
 const NEWSLETTER_STATUSES: readonly NewsletterStatus[] = [
   'subscribed',

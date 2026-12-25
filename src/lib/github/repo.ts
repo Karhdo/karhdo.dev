@@ -46,17 +46,7 @@ export function parseRepoParam(value: string | null, allowed: Iterable<string>):
 
 /** Tokyonight token name (theme.css) for a GitHub language dot. */
 export type LanguageTone =
-  | 'blue'
-  | 'blue1'
-  | 'cyan'
-  | 'fg'
-  | 'fg-soft'
-  | 'green'
-  | 'orange'
-  | 'purple'
-  | 'red'
-  | 'teal'
-  | 'yellow';
+  'blue' | 'blue1' | 'cyan' | 'fg' | 'fg-soft' | 'green' | 'orange' | 'purple' | 'red' | 'teal' | 'yellow';
 
 /** Languages without a `tech.ts` entry. Anything that is in `tech.ts` takes its chip tone from there. */
 const LANGUAGE_TONES: Record<string, LanguageTone> = {
