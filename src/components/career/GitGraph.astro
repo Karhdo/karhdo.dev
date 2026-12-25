@@ -14,13 +14,12 @@ import { EXPERIENCE_DETAILS } from './experiences';
 const now = new Date();
 const diffs = new Map(stackDiff(EXPERIENCES).map((lines, i) => [EXPERIENCES[i]?.event, lines]));
 const rows = graphRows(EXPERIENCES);
-const newestWork = EXPERIENCES.find((e) => e.kind === 'work');
 const logoClass = 'size-11 shrink-0 rounded-[10px] border border-line bg-surface-solid object-contain';
 ---
 
 <ol class="graph m-0 list-none p-0">
   {
-    rows.map((row) => {
+    rows.map((row, i) => {
       const exp = row.entry;
       const hash = commitHash(`${row.type}:${exp.org}:${exp.start}`);
       const slug = exp.event.replace('career-', '');
@@ -29,7 +28,7 @@ const logoClass = 'size-11 shrink-0 rounded-[10px] border border-line bg-surface
       const Details = EXPERIENCE_DETAILS[exp.event];
       const diff = diffs.get(exp.event) ?? [];
       const refs =
-        row.type === 'commit' && exp === newestWork ? 'HEAD -> main' : row.type === 'commit' && exp.kind === 'education' ? branch : null;
+        i === 0 ? 'HEAD -> main' : row.type === 'commit' && exp.kind === 'education' ? branch : null;
       const message =
         row.type === 'merge'
           ? `Merge branch '${branch}' into main`

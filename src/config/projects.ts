@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
     url: 'https://loanbud.com/?ref=karhdo.dev',
     org: 'Spartan',
     selected: true,
-    builtWith: ['Kotlin', 'Spring Boot', 'PostgreSQL', 'React', 'AWS SQS'],
+    builtWith: ['Kotlin', 'PostgreSQL', 'React', 'AWS SQS'],
   },
   {
     type: 'work',

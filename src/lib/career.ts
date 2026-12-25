@@ -99,11 +99,16 @@ export function graphRows<T extends Entry>(entries: readonly T[]): GraphRow<T>[]
   }
   rows.sort((a, b) => b.date.getTime() - a.date.getTime());
 
-  // Line segments per lane: main runs from the first job to HEAD; each education branch runs from
-  // its start to its merge, or stays open past the top while it is ongoing.
+  // Main runs from the first job to HEAD, or past the top when a merge is newest (its curve joins there).
+  // Each education branch runs from its start to its merge, or stays open while ongoing.
   const segments: { lane: number; from: number; to: number }[] = [];
   const work = rows.filter((row) => row.lane === 0).map((row) => row.date.getTime());
-  if (work.length) segments.push({ lane: 0, from: Math.min(...work), to: Math.max(...work) });
+  if (work.length)
+    segments.push({
+      lane: 0,
+      from: Math.min(...work),
+      to: rows[0]?.type === 'merge' ? Number.POSITIVE_INFINITY : Math.max(...work),
+    });
   for (const entry of entries) {
     if (entry.kind !== 'education') continue;
     const end = parseMonthYear(entry.end);

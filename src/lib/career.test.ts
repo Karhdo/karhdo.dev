@@ -109,3 +109,15 @@ describe('graphRows: a second, ongoing education branch', () => {
     expect(lane1('Younet')).toBe('u-d'); // under UIT's merge: UIT's line only
   });
 });
+
+describe('graphRows: an education merge newer than the last job', () => {
+  const msis = { org: 'MSIS', start: 'Nov 2024', end: 'Dec 2026', kind: 'education' as const };
+  const rows = graphRows([spartan, msis, younet, qkit, uit]);
+
+  test('the merge is the top row and main runs up to it', () => {
+    expect(rows[0]).toMatchObject({ type: 'merge', entry: msis });
+    expect(rows[0]?.lanes[0]).toEqual({ up: true, down: true, dot: false });
+    expect(rows[1]?.entry).toBe(spartan);
+    expect(rows[1]?.lanes[0]).toEqual({ up: true, down: true, dot: true });
+  });
+});
